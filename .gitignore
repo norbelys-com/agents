@@ -1,0 +1,19 @@
+# This is a PUBLIC repo — never commit secrets or local cruft.
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+key.md
+keys.md
+secrets
+secrets.*
+*.secret
+credentials*
+.DS_Store
+node_modules/
+.turbo/
+.idea/
+.vscode/
+*.log
