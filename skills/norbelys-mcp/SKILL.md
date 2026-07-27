@@ -114,6 +114,7 @@ Validation errors come back as JSON-RPC `-32602`. The usual causes:
 | `people_bulkCreate` | capped by body size, not row count — chunk large imports and reuse one `importId` |
 | any list tool | `limit` is 1–100; pagination is cursor-based (`cursor`), except `messages_list`, which is 1-based `page` |
 | any copy field | a bare `{{tag}}` with no `\| default:` is a hard render error — the email is skipped |
+| `programs_bulk` | listed in the catalog but **not live yet** — it returns a server error. Loop `programs_pause` / `programs_archive` per campaign instead |
 
 ## 6. Working safely as an MCP client
 

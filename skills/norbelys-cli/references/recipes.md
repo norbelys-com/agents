@@ -163,12 +163,13 @@ diagnostic; replies are the result.
 ## Emergency: stop everything
 
 ```bash
-norbelys programs list --json | jq -r '.data[] | select(.status=="active") | .id'
-norbelys programs bulk --ids prg_a,prg_b --action pause
+for id in $(norbelys programs list --json | jq -r '.data[] | select(.status=="active") | .id'); do
+  norbelys programs pause "$id" --yes
+done
 ```
 
-One bulk call, one confirmation, instead of one per campaign. Queued messages still complete —
-pausing stops new sends, it does not recall mail already in flight.
+Queued messages still complete — pausing stops new sends, it does not recall mail already in
+flight.
 
 ## CI
 

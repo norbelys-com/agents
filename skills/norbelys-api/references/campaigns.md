@@ -219,11 +219,11 @@ POST   /v1/programs/{id}/resume    # each lead keeps its place
 DELETE /v1/programs/{id}           # archive + cancel in-flight runs
 POST   /v1/programs/{id}/restore
 POST   /v1/programs/{id}/share     # signed, read-only report link, 30 days
-POST   /v1/programs/bulk           # ONE verb or ONE settings patch across MANY campaigns
 ```
 
-`programs.bulk` is the right call for "pause everything", "archive all of these", "spread the
-sends out on all of them" — one call, one confirmation, instead of one per campaign.
+⚠️ `POST /v1/programs/bulk` appears in the OpenAPI spec (and as the `programs_bulk` MCP tool) but
+is **not live yet** — it currently returns a server error. For "pause everything" or "archive all
+of these", loop the per-campaign action; the side effects are identical.
 
 Provenance and progress:
 
