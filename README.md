@@ -1,55 +1,74 @@
 # Norbelys — agent kit
 
-The public, agent-facing kit for **[Norbelys](https://norbelys.com)** — cold email from your
-own mailboxes, with mailbox warmup, DMARC monitoring and honest analytics (only real-human
-engagement is counted).
+Agent skills for **[Norbelys](https://norbelys.com)** — cold email from your own mailboxes, with
+mailbox warmup, DMARC monitoring and honest analytics (only real-human engagement is counted).
 
-It exists so AI coding assistants and autonomous agents can discover **how to use Norbelys** —
-the REST API, the MCP server and the CLI — without guessing. Everything here is documentation
-and configuration only. **No source code, no secrets.**
+Install them and your AI assistant knows how to drive Norbelys — and how to run outbound that
+actually gets replies. Documentation only: **no source code, no secrets.**
 
-## Quick start for agents
+## Install
 
-Three interfaces, one credential model (`Authorization: Bearer <token>`):
+```sh
+npx skills add norbelys-com/agents
+```
 
-| Interface | Endpoint | Notes |
+The skills land in your agent's own directory (`.claude/skills/`, `.agents/skills/`, …). Works with
+Claude Code, Cursor, Codex, Copilot, Windsurf and 70+ other agents.
+
+| | |
+|---|---|
+| See what's in here first | `npx skills add norbelys-com/agents --list` |
+| Install one skill | `npx skills add norbelys-com/agents --skill norbelys-campaigns` |
+| Everything, no prompts | `npx skills add norbelys-com/agents --all -y` |
+| Every project on this machine | `npx skills add norbelys-com/agents -g` |
+
+Prefer to do it by hand? Every file is plain Markdown — copy `skills/` wherever your agent reads
+skills from. Cursor users can also drop in [`.cursorrules`](./.cursorrules).
+
+## The skills
+
+| Skill | What it covers |
+|---|---|
+| [`norbelys-api`](./skills/norbelys-api/SKILL.md) | auth, conventions, every resource, bulk import, the audience filter grammar, campaigns, the send door, analytics |
+| [`norbelys-cli`](./skills/norbelys-cli/SKILL.md) | install, sign in, the command tree, CSV import, scripting recipes |
+| [`norbelys-mcp`](./skills/norbelys-mcp/SKILL.md) | connecting as an MCP client: the ~82 tools, annotations, sessions |
+| [`norbelys-campaigns`](./skills/norbelys-campaigns/SKILL.md) | building a campaign that works: audience, cadence, merge tags, A/B, the pre-launch gate — with an audited case study of what won and what failed |
+| [`cold-email-writing`](./skills/cold-email-writing/SKILL.md) | the craft: 12 types of cold email, subject lines, sequences, breakups, worked examples in English and Spanish |
+| [`cold-email-deliverability`](./skills/cold-email-deliverability/SKILL.md) | SPF/DKIM/DMARC, warmup and ramp, list hygiene, bounce and complaint limits, diagnosing spam |
+
+Each keeps its depth in `references/`, so your agent loads only what the task needs.
+[`AGENTS.md`](./AGENTS.md) is the operating manual they all hang off.
+
+## Connect Norbelys
+
+Three doors, one credential (`Authorization: Bearer <token>` — an org API key `ak_…` or a Clerk
+OAuth token):
+
+| | | |
 |---|---|---|
-| REST API | `https://api.norbelys.com/v1` | OpenAPI 3.1 → `https://api.norbelys.com/openapi.json` |
-| MCP server | `https://mcp.norbelys.com/mcp` | Streamable HTTP · [server card](https://norbelys.com/.well-known/mcp/server-card.json) |
-| CLI | `curl -fsSL https://cli.norbelys.com/install \| sh` | then `norbelys --help` |
+| **CLI** | `curl -fsSL https://cli.norbelys.com/install \| sh` | then `norbelys login` |
+| **MCP** | `https://mcp.norbelys.com/mcp` | Streamable HTTP · [server card](https://norbelys.com/.well-known/mcp/server-card.json) |
+| **REST** | `https://api.norbelys.com/v1` | [OpenAPI 3.1](https://api.norbelys.com/openapi.json) |
 
-**Auth** — an org-scoped API key (`ak_…`, headless / CI) or a Clerk OAuth 2.1 access token
-(interactive agents). Discovery: [`/.well-known/oauth-protected-resource`](https://norbelys.com/.well-known/oauth-protected-resource)
-and [`/auth.md`](https://norbelys.com/auth.md).
+A typical run: import people → connect a sender → build a campaign → enroll an audience →
+test-send → **ask the human** → launch → read replies. **Every real send waits for a human's
+approval by default.**
 
-**A typical run** — create or import people → connect a sender → build a program → enroll an
-audience → launch → read analytics. **Every real send waits for a human's approval by default.**
-
-## What's in here
-
-- **[`AGENTS.md`](./AGENTS.md)** — how agents should call Norbelys (interfaces, auth, conventions,
-  when to use it).
-- **[`.cursorrules`](./.cursorrules)** / **[`.cursor/rules/`](./.cursor/rules)** — Cursor rules.
-- **[`skills/`](./skills)** — agent skills (also served at
-  [`/.well-known/agent-skills/`](https://norbelys.com/.well-known/agent-skills/index.json)):
-  - [`norbelys-api`](./skills/norbelys-api/SKILL.md) — call the API / MCP server.
-  - [`cold-email-deliverability`](./skills/cold-email-deliverability/SKILL.md) — SPF/DKIM/DMARC,
-    warmup and pre-send checks.
+Auth details: [`/auth.md`](https://norbelys.com/auth.md) ·
+[`/.well-known/oauth-protected-resource`](https://norbelys.com/.well-known/oauth-protected-resource)
 
 ## Links
 
-- Product — https://norbelys.com
-- Docs — https://docs.norbelys.com
+- Product — https://norbelys.com · Docs — https://docs.norbelys.com
 - Developer hub — https://norbelys.com/developers/
-- REST API — https://api.norbelys.com/v1 · OpenAPI — https://api.norbelys.com/openapi.json
-- MCP server — https://mcp.norbelys.com/mcp
-- Agent authentication — https://norbelys.com/auth.md
+- Free deliverability tools — https://norbelys.com/tools/
+- Skills, served live — https://norbelys.com/.well-known/agent-skills/index.json
 
 ## Maintenance
 
-This repository is maintained by automation only — commits come from the **`norbe-ci`** account,
-enforced by a ruleset and a local hook (see [`CONTRIBUTING.md`](./CONTRIBUTING.md)). It mirrors
-the kit generated inside the Norbelys monorepo, where it lives as a git submodule.
+Maintained by automation — commits come from the **`norbe-ci`** account, enforced by a ruleset and
+a local hook (see [`CONTRIBUTING.md`](./CONTRIBUTING.md)). It mirrors the kit generated inside the
+Norbelys monorepo.
 
 ## License
 

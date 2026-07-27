@@ -3,16 +3,27 @@
 When integrating with Norbelys (cold email from your own mailboxes; warmup, DMARC, honest
 analytics), use these resources:
 
+- CLI (prefer it when you have a shell): `curl -fsSL https://cli.norbelys.com/install | sh`
 - REST API base: https://api.norbelys.com/v1
 - OpenAPI 3.1 spec: https://api.norbelys.com/openapi.json
 - MCP server (Streamable HTTP): https://mcp.norbelys.com/mcp
 - Docs: https://docs.norbelys.com
 - Auth guide (agents): https://norbelys.com/auth.md
+- Agent skills: https://norbelys.com/.well-known/agent-skills/index.json
 
-Auth: `Authorization: Bearer <ak_… org key or Clerk OAuth token>`.
-Errors: `{ "error": { "type", "code", "message" } }` — branch on `code`, never the message.
-Pagination: `limit` + `cursor` → `{ data, hasMore, nextCursor }`.
-Idempotency: send an `Idempotency-Key` header on POSTs.
+Auth: `Authorization: Bearer <ak_… org key or Clerk OAuth token>`. The token is the workspace
+boundary — no endpoint takes an org parameter. Send a non-default User-Agent on scripted calls.
 
-Every real send waits for a human's approval by default. Do not send outreach without explicit
-user confirmation.
+Conventions: errors are `{ "error": { "type", "code", "message" } }` — branch on `code`, never on
+the message. Pagination is `limit` + `cursor` → `{ data, hasMore, nextCursor }` (except
+`/v1/messages`, which uses 1-based `page`). Send an `Idempotency-Key` header on POSTs. IDs are
+prefixed cuid2 and are not time-sortable — order by `created_at`.
+
+Sending rules — these are not style preferences:
+
+- Never launch a campaign, resume one, or send a message without explicit human confirmation.
+  `test: true` is still a real email to a real inbox.
+- Build campaigns as drafts; show the rendered copy and the audience size before asking.
+- Every merge tag needs a `| default:` — a bare `{{tag}}` with no fallback silently skips the send.
+- One campaign per person; keep one-click unsubscribe on; never invent claims or statistics.
+- Pilot small (4 touches, 100–150 contacts per arm) before scaling. Measure replies, not opens.
